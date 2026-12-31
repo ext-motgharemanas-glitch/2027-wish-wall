@@ -196,6 +196,35 @@
         .party-burst { --launch-height: 22%; }
       }
 
+      /* Repeat the opening celebration once on the revealed hero. */
+      .hero {
+        position: relative;
+        isolation: isolate;
+      }
+      .hero .hero-inner {
+        position: relative;
+        z-index: 2;
+      }
+      .hero > .party-burst {
+        z-index: 1;
+        animation: heroPartyFade .35s 1.65s forwards;
+      }
+      @keyframes heroPartyFade {
+        to { opacity: 0; }
+      }
+      @media (max-width: 759px) {
+        .hero > .party-burst {
+          bottom: auto;
+          height: 74vh;
+          height: 74svh;
+          max-height: 100%;
+        }
+        .party-popper {
+          width: clamp(48px, 13vw, 75px);
+          height: clamp(62px, 17vw, 98px);
+        }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .wish-animation,
         .wish-animation * {
@@ -247,6 +276,18 @@
         }
       });
       overlay.appendChild(burst);
+      return burst;
+    }
+
+    function celebrateHero() {
+      if (reduced.matches) return;
+      const hero = document.querySelector('.hero');
+      if (!hero || hero.dataset.partyShown) return;
+      const bounds = hero.getBoundingClientRect();
+      if (bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+      hero.dataset.partyShown = 'true';
+      const burst = addPartyPoppers(hero);
+      setTimeout(() => burst.remove(), 2100);
     }
 
     function showAnimation(closing = false) {
@@ -318,6 +359,7 @@
         setTimeout(() => {
           overlay.remove();
           active = false;
+          if (!closing) celebrateHero();
 
           if (target) {
             document.getElementById(target)?.scrollIntoView({
