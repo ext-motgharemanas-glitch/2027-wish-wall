@@ -550,6 +550,91 @@
         .wish-animation.animation-exit { animation: none !important; }
         .button:active, .animation-button:active { transform: none !important; }
       }
+
+      /* Keep the greeting and year unobstructed at every screen width.
+         The notes occupy their own grid rows, overlapping only frame corners. */
+      .keepsake {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-rows: auto auto auto;
+        align-items: center;
+        aspect-ratio: auto;
+        width: min(100%, 490px);
+        padding-block: 10px;
+      }
+      .keepsake .polaroid {
+        position: relative;
+        grid-column: 3 / 12;
+        grid-row: 2;
+        top: auto;
+        left: auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1.04;
+        padding: 5%;
+        transform: rotate(5deg);
+      }
+      .keepsake .photo {
+        height: auto;
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      .keepsake .photo-copy {
+        width: 100%;
+        padding: 8px 4px;
+        text-align: center;
+      }
+      .keepsake .photo-copy > span {
+        font-size: clamp(13px, 1.7vw, 22px);
+        white-space: nowrap;
+      }
+      .keepsake .photo-copy strong {
+        font-size: clamp(42px, 5.5vw, 80px);
+      }
+      .keepsake .photo-caption {
+        flex: 0 0 20%;
+        padding-top: 4px;
+        white-space: nowrap;
+      }
+      .keepsake .hero-note {
+        position: relative;
+        inset: auto;
+        max-width: none;
+        width: 100%;
+        padding: 10% 11%;
+        font-size: clamp(12px, 1.3vw, 17px);
+        line-height: 1.4;
+        z-index: 2;
+      }
+      .keepsake .hero-note-left {
+        grid-column: 1 / 7;
+        grid-row: 1;
+        margin-bottom: -18px;
+        transform: rotate(-5deg);
+      }
+      .keepsake .hero-note-right {
+        grid-column: 8 / 13;
+        grid-row: 3;
+        margin-top: -8px;
+        transform: rotate(5deg);
+      }
+      @media (max-width: 759px) {
+        .keepsake {
+          width: min(100%, 390px);
+          margin-top: 6px;
+          padding-block: 10px;
+        }
+        .keepsake .polaroid { grid-column: 2 / 12; transform: rotate(4deg); }
+        .keepsake .hero-note { font-size: clamp(11px, 3.5vw, 14px); padding: 7% 9%; }
+        .keepsake .hero-note-left { margin-bottom: -10px; }
+        .keepsake .hero-note-right { margin-top: -3px; }
+        .keepsake .photo-copy > span { font-size: clamp(13px, 4vw, 17px); }
+        .keepsake .photo-copy strong { font-size: clamp(45px, 14vw, 72px); }
+        .keepsake .photo-caption { font-size: clamp(13px, 3.9vw, 16px); }
+      }
+      @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .keepsake .hero-note:hover { transform: translateY(-3px) rotate(0) scale(1.025); }
+      }
     `;
 
     document.head.appendChild(style);
