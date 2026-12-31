@@ -105,12 +105,74 @@
 
     updateAnimations();
 
+    // Display-only filters: keep the supplied logo and GIF files unmodified.
+    // Use sRGB so the GIF's solid #3381f0 maps precisely to the page #1480d2.
+    const ns = "http://www.w3.org/2000/svg";
+    const defsSvg = document.createElementNS(ns, "svg");
+    defsSvg.setAttribute("aria-hidden", "true");
+    defsSvg.setAttribute("width", "0");
+    defsSvg.setAttribute("height", "0");
+    defsSvg.style.cssText = "position:absolute;width:0;height:0;pointer-events:none";
+    const defs = document.createElementNS(ns, "defs");
+    function addFilter(id, values, preserveAlpha) {
+      const filter = document.createElementNS(ns, "filter");
+      filter.setAttribute("id", id);
+      filter.setAttribute("color-interpolation-filters", "sRGB");
+      const matrix = document.createElementNS(ns, "feColorMatrix");
+      matrix.setAttribute("type", "matrix");
+      matrix.setAttribute("values", values);
+      filter.appendChild(matrix);
+      if (preserveAlpha) {
+        const composite = document.createElementNS(ns, "feComposite");
+        composite.setAttribute("in2", "SourceAlpha");
+        composite.setAttribute("operator", "in");
+        filter.appendChild(composite);
+      }
+      defs.appendChild(filter);
+    }
+    // White pixels become transparent; colored artwork becomes a white wordmark.
+    addFilter("ww-white-logo", "0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -1 -1 -1 0 3", true);
+    addFilter("ww-gif-blend", "1.164021 0 -0.164021 0 0  0.005291 1 -0.005291 0 0  0.158730 0 0.841270 0 0  0 0 0 1 0", false);
+    defsSvg.appendChild(defs);
+    document.body.prepend(defsSvg);
+
     // Premium hover effects
     const style = document.createElement("style");
 
     style.textContent = `
       .logo {
+        width: clamp(210px, 23vw, 310px);
+        height: auto;
+        max-height: 78px;
+        object-fit: contain;
         transition: transform .3s ease;
+      }
+
+      .animation-logo, .ww-sequence-brand {
+        padding: 0;
+        background: transparent;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        color: white;
+      }
+
+      .animation-logo img, .ww-sequence-brand img {
+        display: block;
+        width: clamp(260px, 31vw, 410px);
+        max-width: 83vw;
+        height: auto;
+        filter: url(#ww-white-logo);
+      }
+
+      @media (max-width: 759px) {
+        .logo {
+          width: clamp(155px, 45vw, 220px);
+          max-height: 58px;
+        }
+        .animation-logo img, .ww-sequence-brand img {
+          width: clamp(240px, 72vw, 340px);
+        }
       }
 
       .brand-watermark {
@@ -132,17 +194,20 @@
         justify-content: center;
         width: fit-content;
         margin: 16px auto 0;
-        padding: 6px;
-        background: white;
-        color: #1480D2;
+        padding: 0;
+        background: transparent;
+        color: white;
         font-weight: 700;
-        border-radius: 14px;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
       }
 
       .crack-it-gif {
         display: block;
-        width: 120px;
-        max-width: 40vw;
+        width: clamp(180px, 23vw, 280px);
+        max-width: 70vw;
+        filter: url(#ww-gif-blend);
         height: auto;
         object-fit: contain;
         transition: transform .3s ease;
@@ -150,12 +215,12 @@
 
       .animation-closing h2 {
         font-size: clamp(32px, 6vw, 80px);
-        margin: 20px 0;
+        margin: 10px 0 16px;
       }
 
       .animation-closing .crack-it-gif,
       .ww-closing .crack-it-gif {
-        width: min(145px, 21vh);
+        width: min(245px, 29vh, 65vw);
       }
 
       .animation-closing .crack-it-box,
@@ -163,6 +228,34 @@
         position: relative;
         z-index: 3;
         margin-top: 6px;
+      }
+
+      .animation-closing {
+        overflow-y: auto;
+        background: #1480D2;
+      }
+      .animation-closing .animation-logo img {
+        width: clamp(240px, 29vw, 375px);
+      }
+
+      @media (max-height: 650px) {
+        .animation-closing {
+          padding: 12px 16px;
+        }
+        .animation-closing .animation-logo img {
+          width: min(285px, 70vw, 47vh);
+        }
+        .animation-closing h2 {
+          font-size: clamp(26px, 5.4vw, 56px);
+          margin: 6px 0;
+        }
+        .animation-closing .animation-button {
+          margin: 4px;
+          padding-block: 10px;
+        }
+        .animation-closing .crack-it-gif, .ww-closing .crack-it-gif {
+          width: min(185px, 24vh, 65vw);
+        }
       }
 
       @media (hover: hover) and
