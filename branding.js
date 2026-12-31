@@ -377,6 +377,179 @@
           transform: none !important;
         }
       }
+
+      /* Mobile browser and safe-area support (Android Chrome and iOS Safari). */
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      button, .button, .animation-button, .pills label {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .wish-animation {
+        inset: 0 auto auto 0;
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+        padding-top: max(24px, env(safe-area-inset-top, 0px));
+        padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+        padding-left: max(24px, env(safe-area-inset-left, 0px));
+        padding-right: max(24px, env(safe-area-inset-right, 0px));
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+      }
+      .wish-animation.animation-exit {
+        animation: wishSlideUp .6s ease forwards;
+      }
+      .wish-animation > .animation-logo,
+      .wish-animation > h2,
+      .wish-animation > .animation-button,
+      .wish-animation > .crack-it-box {
+        flex-shrink: 0;
+      }
+      .wish-animation:focus-visible { outline-offset: -4px; }
+      .wish-animation .animation-button:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 4px;
+      }
+
+      @media (max-width: 759px) {
+        body { overflow-x: hidden; overflow-x: clip; }
+        .wrap {
+          width: auto;
+          margin-left: max(20px, env(safe-area-inset-left, 0px));
+          margin-right: max(20px, env(safe-area-inset-right, 0px));
+        }
+        .topbar { padding-top: env(safe-area-inset-top, 0px); }
+        .topbar-inner {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 10px;
+          min-height: 72px;
+        }
+        .brand { width: 100%; max-width: 210px; }
+        .brand .logo { width: 100%; height: auto; max-height: 64px; }
+        .top-cta {
+          min-height: 46px;
+          padding: 10px 14px;
+          font-size: 13px;
+          white-space: nowrap;
+        }
+        .hero-inner { padding-block: 36px 26px; gap: 16px; }
+        .hero-copy h1 {
+          font-size: clamp(32px, 9.1vw, 55px);
+          line-height: 1.11;
+          letter-spacing: -.05em;
+        }
+        .hero-copy p {
+          font-size: 17px;
+          line-height: 1.6;
+          margin-bottom: 20px;
+        }
+        .keepsake { width: min(100%, 400px); }
+        .hero-note { max-width: 44%; }
+        .hero-note-right { bottom: 27%; }
+        .photo-caption { padding-top: 3px; }
+        .hero-copy .button { min-height: 50px; }
+        .wall-section { padding-block: 36px 45px; }
+        .wish-note { min-height: 155px; }
+        .wish-note:hover, .wish-note:focus-visible, .wish-note.is-lifted {
+          transform: translateY(-3px) rotate(0) scale(1.025);
+        }
+        .form-section {
+          padding-left: max(20px, env(safe-area-inset-left, 0px));
+          padding-right: max(20px, env(safe-area-inset-right, 0px));
+        }
+        .form-wrap, .field, .category-field { min-width: 0; max-width: 100%; }
+        .field input:not([type=radio]), .field textarea {
+          font-size: 16px;
+          min-height: 52px;
+        }
+        .field textarea { min-height: 150px; }
+        .pills { gap: 8px; }
+        .pills label span { min-height: 46px; font-size: 14px; }
+        .submit { min-height: 54px; }
+        footer {
+          padding-left: max(20px, env(safe-area-inset-left, 0px));
+          padding-right: max(20px, env(safe-area-inset-right, 0px));
+          padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+          font-size: 16px;
+        }
+        footer strong { font-size: 16px; }
+        .wish-animation {
+          justify-content: flex-start;
+          padding-top: max(16px, env(safe-area-inset-top, 0px));
+          padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+          padding-left: max(18px, env(safe-area-inset-left, 0px));
+          padding-right: max(18px, env(safe-area-inset-right, 0px));
+        }
+        .wish-animation > .animation-logo { margin-top: auto; max-width: 100%; }
+        .wish-animation .animation-logo img {
+          width: min(78vw, 320px);
+          max-width: 100%;
+        }
+        .wish-animation h2 {
+          font-size: clamp(28px, 8vw, 58px);
+          line-height: 1.15;
+          letter-spacing: -.035em;
+          margin: 20px 0;
+          max-width: 100%;
+        }
+        .wish-animation:not(.animation-closing) > h2 { margin-bottom: auto; }
+        .animation-closing h2 { margin: 8px 0 18px; }
+        .animation-closing .animation-button {
+          width: min(100%, 280px);
+          min-height: 50px;
+          padding: 10px 18px;
+          margin: 5px 0;
+          font-size: 16px;
+        }
+        .animation-closing .crack-it-gif { width: min(230px, 52vw, 24vh); }
+        .animation-closing .crack-it-box { margin: 8px auto auto; }
+        .animation-confetti { width: 10px; height: 6px; }
+      }
+      @media (max-width: 359px) {
+        .wrap { margin-left: 16px; margin-right: 16px; }
+        .top-cta { font-size: 12px; padding-inline: 10px; }
+        .hero-copy h1 { font-size: 32px; }
+        .hero-copy p { font-size: 16px; }
+        .form-section { padding-inline: 16px; }
+        .pills label span { font-size: 13px; }
+      }
+      @media (hover: none), (pointer: coarse) {
+        .button:hover, .animation-button:hover { transform: none; }
+        .button:active, .animation-button:active { transform: scale(.98); }
+        .wish-note:hover:not(.is-lifted):not(:focus-visible) {
+          transform: rotate(var(--tilt));
+          box-shadow: var(--shadow);
+        }
+      }
+      @media (max-height: 500px) and (orientation: landscape) {
+        .wish-animation { justify-content: flex-start; padding-block: 10px; }
+        .wish-animation > .animation-logo { margin-top: auto; }
+        .wish-animation .animation-logo img { width: min(230px, 44vh); }
+        .wish-animation h2 {
+          font-size: clamp(26px, 6.7vh, 39px);
+          margin: 6px 0;
+        }
+        .wish-animation:not(.animation-closing) > h2 { margin-bottom: auto; }
+        .animation-closing .animation-button {
+          min-height: 44px;
+          padding: 8px 24px;
+          margin: 3px;
+        }
+        .animation-closing .crack-it-gif { width: min(130px, 19vh); }
+        .animation-closing .crack-it-box { margin: 3px auto auto; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .wish-animation.animation-exit { animation: none !important; }
+        .button:active, .animation-button:active { transform: none !important; }
+      }
     `;
 
     document.head.appendChild(style);
