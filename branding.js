@@ -4,7 +4,7 @@
     const LOGO = "./61513884-0-Unacademy-Logo-RGB.webp";
     const SYMBOL = "./Unacademy-Symbol.png";
     const ICON = "./unnamed.jpg";
-    const GIF = "./unacademy-lets-crack-it.gif";
+    const GIF = "./unacademy-lets-crack-it.gif?v=2";
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     );
