@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 Wish Wall | Unacademy UGC</title>
+  <meta name="description" content="One wall. Every 2027 wish. Share your dreams, ideas and experiments with the Unacademy UGC team.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2027 Wish Wall | Unacademy UGC">
+  <meta property="og:description" content="One wall. Every 2027 wish. Pin your dream and let's build it together.">
+  <meta property="og:image" content="./logo.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#1480D2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231480D2%27/%3E%3Ctext x=%2732%27 y=%2748%27 font-family=%27Arial,sans-serif%27 font-size=%2748%27 font-weight=%27bold%27 fill=%27%23FFD147%27 text-anchor=%27middle%27%3E7%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Unacademy home"><img src="./logo.png" alt="Unacademy" class="logo" id="brand-logo"><span class="brand-fallback" hidden><span>un</span>academy</span></a>
+      <a class="button button-blue top-cta" href="#pin">Add your wish</a>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1>One wall.<br>Every 202<span class="hero-seven">7</span> wish.</h1>
+          <p>Dreams, ideas and crazy experiments from the Unacademy UGC team. No idea is too big or too small.</p>
+          <a class="button button-yellow" href="#pin">Add your wish</a>
+        </div>
+        <div class="keepsake" aria-label="A New Year polaroid with two example wishes">
+          <div class="polaroid">
+            <div class="photo">
+              <div class="photo-confetti" aria-hidden="true"></div>
+              <div class="photo-copy"><span>Happy New Year</span><strong>202<span>7</span></strong></div>
+            </div>
+            <div class="photo-caption">Our Wish Wall</div>
+          </div>
+          <div class="paper hero-note hero-note-left"><span class="tape" aria-hidden="true"></span>This year, I want to make a series students wait for.</div>
+          <div class="paper hero-note hero-note-right"><span class="tape" aria-hidden="true"></span>A creator meet-up, offline!</div>
+        </div>
+      </div>
+    </section>
+    <section class="steps" aria-label="How it works">
+      <div class="wrap step-grid">
+        <div class="step"><span class="step-number" aria-hidden="true">1</span><div><h2>Write your wish</h2><p>A goal, an idea or a dream.</p></div></div>
+        <div class="step"><span class="step-number" aria-hidden="true">2</span><div><h2>Pin it to the wall</h2><p>No sign-up needed.</p></div></div>
+        <div class="step"><span class="step-number" aria-hidden="true">3</span><div><h2>Make it happen</h2><p>We build it together in 2027.</p></div></div>
+      </div>
+    </section>
+    <section id="wall" class="wall-section" aria-labelledby="wall-heading">
+      <div class="wrap">
+        <div class="wall-header"><h2 id="wall-heading" tabindex="-1">What we are wishing for</h2><p id="wish-count" class="wish-count" aria-live="polite">Loading…</p></div>
+        <div class="wall-status" id="wall-status" role="status">Loading wishes…</div>
+        <button id="retry-wall" class="button button-blue retry" hidden type="button">Try again</button>
+        <div class="wish-grid" id="wish-grid" aria-label="Community wishes"></div>
+        <div class="more-wrap"><button class="button button-outline" id="show-more" type="button" hidden>Show more</button></div>
+      </div>
+    </section>
+    <section class="form-section" id="pin" aria-labelledby="form-heading">
+      <div class="form-wrap">
+        <h2 id="form-heading">Pin your wish</h2>
+        <p class="form-intro">It takes a minute. Your wish goes up on the wall for everyone to see.</p>
+        <form id="wish-form">
+          <div class="field"><label for="name">Your name <span aria-hidden="true">*</span></label><input id="name" name="name" maxlength="40" autocomplete="name" required placeholder="Your name"></div>
+          <fieldset class="field category-field">
+            <legend>What is it about? <span aria-hidden="true">*</span></legend>
+            <div class="pills">
+              <label><input type="radio" name="category" value="UGC team goal" required checked><span>UGC team goal</span></label>
+              <label><input type="radio" name="category" value="Idea for Unacademy"><span>Idea for Unacademy</span></label>
+              <label><input type="radio" name="category" value="Campaign to lead"><span>Campaign to lead</span></label>
+              <label><input type="radio" name="category" value="Something to learn"><span>Something to learn</span></label>
+              <label><input type="radio" name="category" value="Wish for the team"><span>Wish for the team</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><div class="field-heading"><label for="wish">Your wish for 2027 <span aria-hidden="true">*</span></label><output id="counter" for="wish" aria-live="polite">0/280</output></div><textarea id="wish" name="wish" maxlength="280" required placeholder="In 2027, I want to..."></textarea></div>
+          <div class="honeypot" aria-hidden="true"><label for="website">Leave blank</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="privacy-note">Your name and wish will be visible to anyone with this link.</p>
+          <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          <button class="button button-blue submit" id="submit-wish" type="submit">Pin it to the wall</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer><p>From Learning, to Earning, to Building.</p><strong>Unacademy. For Your Every Next.</strong></footer>
+  <div id="confetti-burst" aria-hidden="true"></div>
+</body>
+</html>
