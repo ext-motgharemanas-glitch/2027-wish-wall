@@ -3,9 +3,8 @@
   function init() {
     const LOGO = "./61513884-0-Unacademy-Logo-RGB.webp";
     const SYMBOL = "./Unacademy-Symbol.png";
-    const ICON = "./unnamed.webp";
-    const GIF = "./unacademy-lets-crack-it.gif";
-
+    const ICON = "./unnamed.jpg";
+    const GIF = "./wish-wall-animation.gif";
     const reduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     );
@@ -32,7 +31,7 @@
       document.head.appendChild(favicon);
     }
 
-    favicon.type = "image/webp";
+    favicon.type = "image/jpeg";
     favicon.href = ICON;
 
     // Official brand symbol
