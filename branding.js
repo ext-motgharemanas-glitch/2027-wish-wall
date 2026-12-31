@@ -328,6 +328,12 @@
         background-color: transparent;
         color: white;
       }
+      .button:hover {
+        background-image: linear-gradient(110deg, var(--fill-start), var(--fill-end));
+        background-size: 0% 100%;
+        background-position: left center;
+        background-repeat: no-repeat;
+      }
       .button:not(:disabled):focus-visible,
       .animation-button:not(:disabled):focus-visible,
       .button:not(:disabled):active,
