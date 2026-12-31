@@ -293,6 +293,83 @@
           transform: scale(1.06);
         }
       }
+
+      /* Colour fills sweep across buttons without hiding their labels. */
+      .button, .animation-button {
+        --fill-start: #08477c;
+        --fill-end: #1264a6;
+        background-image: linear-gradient(110deg, var(--fill-start), var(--fill-end));
+        background-size: 0% 100%;
+        background-position: left center;
+        background-repeat: no-repeat;
+        transition: background-size .45s cubic-bezier(.22,.8,.22,1),
+                    transform .2s ease, box-shadow .2s ease;
+      }
+      .button-blue, .button-blue:hover {
+        background-color: #0C5C9E;
+        color: white;
+      }
+      .button-yellow, .button-yellow:hover,
+      .animation-button:not(.animation-back) {
+        --fill-start: #FFBA31;
+        --fill-end: #FFE891;
+        background-color: #FFD147;
+        color: #22313F;
+      }
+      .button-outline, .button-outline:hover {
+        --fill-start: #CFE6F8;
+        --fill-end: #E6F0F8;
+        background-color: transparent;
+        color: #0C5C9E;
+      }
+      .animation-button.animation-back {
+        --fill-start: #0C5C9E;
+        --fill-end: #08477c;
+        background-color: transparent;
+        color: white;
+      }
+      .button:not(:disabled):focus-visible,
+      .animation-button:not(:disabled):focus-visible,
+      .button:not(:disabled):active,
+      .animation-button:not(:disabled):active {
+        background-size: 100% 100%;
+      }
+      @media (hover: hover) {
+        .button:not(:disabled):hover,
+        .animation-button:not(:disabled):hover {
+          background-size: 100% 100%;
+        }
+      }
+      .button:disabled, .animation-button:disabled {
+        background-size: 0% 100%;
+        transform: none;
+        box-shadow: none;
+      }
+      .pills label span {
+        transition: background-size .35s ease, border-color .2s ease;
+        background-image: linear-gradient(110deg, #CFE6F8, #E6F0F8);
+        background-position: left center;
+        background-repeat: no-repeat;
+        background-size: 0% 100%;
+      }
+      .pills input:not(:checked):focus-visible + span,
+      .pills input:not(:checked):active + span {
+        background-size: 100% 100%;
+      }
+      @media (hover: hover) {
+        .pills label:hover input:not(:checked) + span {
+          background-size: 100% 100%;
+        }
+      }
+      .pills input:checked + span {
+        background-image: none;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .button, .animation-button, .pills label span {
+          transition: none !important;
+          transform: none !important;
+        }
+      }
     `;
 
     document.head.appendChild(style);
