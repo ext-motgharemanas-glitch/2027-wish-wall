@@ -156,7 +156,7 @@
       logo.className = "animation-logo";
 
       const image = document.createElement("img");
-      image.src = "./logo.png";
+      image.src = "./61513884-0-Unacademy-Logo-RGB.webp";
       image.alt = "Unacademy";
 
       image.onerror = () => {
