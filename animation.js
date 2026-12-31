@@ -120,13 +120,89 @@
         }
       }
 
+      /* Opening-only party poppers. All decorative pieces stay behind the copy. */
+      .party-burst {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 1;
+        --launch-height: 26%;
+      }
+      .party-popper {
+        position: absolute;
+        bottom: 12%;
+        width: clamp(42px, 6.5vw, 94px);
+        height: clamp(54px, 8vw, 116px);
+        transform-origin: 50% 100%;
+        transform: rotate(var(--angle));
+        animation: popperKick .65s .12s ease-out both;
+      }
+      .party-popper--left { left: 8%; --angle: 34deg; }
+      .party-popper--right { right: 8%; --angle: -34deg; }
+      .party-popper::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        clip-path: polygon(0 7%, 100% 7%, 52% 100%);
+        background: repeating-linear-gradient(35deg,
+          #FFD147 0 15%, #FF9C75 15% 30%, #FFD147 30% 45%,
+          #FFF3C8 45% 55%);
+      }
+      .party-popper::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 15%;
+        border: 2px solid #FFD147;
+        border-radius: 50%;
+        background: #0C5C9E;
+      }
+      .party-confetto {
+        position: absolute;
+        left: var(--launch-x);
+        bottom: var(--launch-height);
+        width: var(--size);
+        height: var(--length);
+        background: var(--color);
+        border-radius: var(--round);
+        animation: partyShoot var(--duration) var(--delay)
+                   cubic-bezier(.12,.7,.3,1) both;
+        will-change: transform, opacity;
+        opacity: 0;
+      }
+      @keyframes popperKick {
+        0% { opacity: 0; transform: rotate(var(--angle)) scale(.65); }
+        30% { opacity: 1; transform: rotate(var(--angle)) scale(1.1); }
+        65% { transform: rotate(var(--angle)) translateY(5px) scale(.96); }
+        100% { transform: rotate(var(--angle)) scale(1); }
+      }
+      @keyframes partyShoot {
+        0% { opacity: 0; transform: translate(0,0) scale(.3); }
+        10% { opacity: 1; }
+        58% { opacity: 1; transform: translate(var(--dx),var(--dy)) rotate(var(--spin)) scale(1); }
+        100% { opacity: 0; transform: translate(var(--dx-end),var(--dy-end)) rotate(var(--spin-end)) scale(.85); }
+      }
+      @media (max-width: 759px) {
+        .party-burst { --launch-height: 20%; }
+        .party-popper { bottom: 10%; }
+        .party-popper--left { left: 5%; }
+        .party-popper--right { right: 5%; }
+      }
+      @media (max-height: 500px) and (orientation: landscape) {
+        .party-popper { width: 40px; height: 54px; bottom: 7%; }
+        .party-burst { --launch-height: 22%; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .wish-animation,
         .wish-animation * {
           animation: none !important;
         }
 
-        .animation-confetti {
+        .animation-confetti, .party-burst {
           display: none;
         }
       }
@@ -135,6 +211,43 @@
     document.head.appendChild(style);
 
     let active = false;
+
+    function addPartyPoppers(overlay) {
+      const burst = document.createElement("div");
+      burst.className = "party-burst";
+      burst.setAttribute("aria-hidden", "true");
+      const mobile = window.innerWidth < 760;
+      const palette = ["#FFD147", "#FFFFFF", "#CDEFD0", "#FFD3C8", "#FF927B", "#7FDCB0"];
+      ["left", "right"].forEach(side => {
+        const cone = document.createElement("span");
+        cone.className = "party-popper party-popper--" + side;
+        burst.appendChild(cone);
+        const direction = side === "left" ? 1 : -1;
+        const count = mobile ? 22 : 36;
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement("i");
+          piece.className = "party-confetto";
+          const dx = direction * (4 + Math.random() * 43);
+          const dy = -(12 + Math.random() * 58);
+          const spin = direction * (180 + Math.random() * 620);
+          piece.style.setProperty("--launch-x", side === "left" ? "13%" : "87%");
+          piece.style.setProperty("--dx", dx + "vw");
+          piece.style.setProperty("--dy", dy + "vh");
+          piece.style.setProperty("--dx-end", dx * 1.13 + "vw");
+          piece.style.setProperty("--dy-end", dy + 25 + "vh");
+          piece.style.setProperty("--spin", spin + "deg");
+          piece.style.setProperty("--spin-end", spin * 1.6 + "deg");
+          piece.style.setProperty("--size", (mobile ? 5 : 7) + Math.random() * 5 + "px");
+          piece.style.setProperty("--length", (8 + Math.random() * 10) + "px");
+          piece.style.setProperty("--round", i % 5 === 0 ? "50%" : "1px");
+          piece.style.setProperty("--color", palette[i % palette.length]);
+          piece.style.setProperty("--duration", (1.05 + Math.random() * .55) + "s");
+          piece.style.setProperty("--delay", (.14 + Math.random() * .16) + "s");
+          burst.appendChild(piece);
+        }
+      });
+      overlay.appendChild(burst);
+    }
 
     function showAnimation(closing = false) {
       if (active) return;
@@ -182,7 +295,9 @@
         "#FF927B"
       ];
 
-      for (let i = 0; i < 40; i++) {
+      if (!closing && !reduced.matches) addPartyPoppers(overlay);
+
+      for (let i = 0; i < (closing ? 40 : 24); i++) {
         const particle = document.createElement("i");
         particle.className = "animation-confetti";
         particle.style.left = Math.random() * 100 + "%";
