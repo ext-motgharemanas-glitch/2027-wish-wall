@@ -294,64 +294,65 @@
         }
       }
 
-      /* Colour fills sweep across buttons without hiding their labels. */
+      /* Outline first, then sweep solid colour across on hover or press. */
       .button, .animation-button {
-        --fill-start: #08477c;
-        --fill-end: #1264a6;
-        background-image: linear-gradient(110deg, var(--fill-start), var(--fill-end));
+        --outline-color: #0C5C9E;
+        --idle-text: #0C5C9E;
+        --filled-text: #fff;
+        --fill-color: #0C5C9E;
+        color: var(--idle-text);
+        border: 2px solid var(--outline-color);
+        background-color: transparent;
+        background-image: linear-gradient(var(--fill-color), var(--fill-color));
         background-size: 0% 100%;
         background-position: left center;
         background-repeat: no-repeat;
-        transition: background-size .45s cubic-bezier(.22,.8,.22,1),
-                    transform .2s ease, box-shadow .2s ease;
+        box-shadow: none;
+        transition: background-size .42s cubic-bezier(.22,.8,.22,1),
+                    color .18s ease, transform .2s ease, box-shadow .2s ease;
       }
-      .button-blue, .button-blue:hover {
-        background-color: #0C5C9E;
-        color: white;
-      }
-      .button-yellow, .button-yellow:hover,
-      .animation-button:not(.animation-back) {
-        --fill-start: #FFBA31;
-        --fill-end: #FFE891;
-        background-color: #FFD147;
-        color: #22313F;
-      }
-      .button-outline, .button-outline:hover {
-        --fill-start: #CFE6F8;
-        --fill-end: #E6F0F8;
-        background-color: transparent;
-        color: #0C5C9E;
+      .button-yellow, .animation-button:not(.animation-back) {
+        --outline-color: #FFD147;
+        --idle-text: #fff;
+        --filled-text: #22313F;
+        --fill-color: #FFD147;
       }
       .animation-button.animation-back {
-        --fill-start: #0C5C9E;
-        --fill-end: #08477c;
-        background-color: transparent;
-        color: white;
+        --outline-color: #fff;
+        --idle-text: #fff;
+        --filled-text: #0C5C9E;
+        --fill-color: #fff;
       }
-      .button:hover {
-        background-image: linear-gradient(110deg, var(--fill-start), var(--fill-end));
+      .button:hover, .animation-button:hover {
+        background-color: transparent;
+        background-image: linear-gradient(var(--fill-color), var(--fill-color));
         background-size: 0% 100%;
         background-position: left center;
         background-repeat: no-repeat;
+        color: var(--idle-text);
       }
       .button:not(:disabled):focus-visible,
       .animation-button:not(:disabled):focus-visible,
       .button:not(:disabled):active,
       .animation-button:not(:disabled):active {
         background-size: 100% 100%;
+        color: var(--filled-text);
       }
       @media (hover: hover) {
         .button:not(:disabled):hover,
         .animation-button:not(:disabled):hover {
           background-size: 100% 100%;
+          color: var(--filled-text);
         }
       }
       .button:disabled, .animation-button:disabled {
         background-size: 0% 100%;
+        color: var(--idle-text);
         transform: none;
         box-shadow: none;
       }
       .pills label span {
+        background-color: transparent;
         transition: background-size .35s ease, border-color .2s ease;
         background-image: linear-gradient(110deg, #CFE6F8, #E6F0F8);
         background-position: left center;
